@@ -1,0 +1,1533 @@
+{
+ "project": "P099 SchemaDialect",
+ "snapshot_date": "2026-12-25",
+ "revision": "R3 (Gemini R2 REVISE corrections; see SPEC_FREEZE R3 addendum; headline unchanged from R2)",
+ "sources": {
+  "catalog_url": "https://www.schemastore.org/api/json/catalog.json",
+  "catalog_sha256": "9b6cb51e859827782331ea7c12fd489fe118f2fee4705cf9a1abf2cb71895832",
+  "catalog_entries": 1698,
+  "schema_validation_sha256": "fd86bc1a4ab178764967e0406a810a3d68db92c4c2d460b21dc9f2c6766a9f84",
+  "ajv_not_strict_mode_files": 70,
+  "entries_with_versions": 199,
+  "version_urls_total": 1199
+ },
+ "pilot": {
+  "seed": 9901,
+  "n": 200,
+  "eligible": 188,
+  "strict": 18,
+  "strict_pct": 9.57,
+  "external_fetch_error": 9,
+  "external_n": 100,
+  "gate": "GO (eligible>=140, external fetch_error<=20%, strict>=5% across >=10 projects; no relaxation)",
+  "note": "pilot entries are a subset of the census frame; statistics recomputed by analyze.py from records_pilot.jsonl under R3 definitions (R1 and R2 definitions also gave 18/188 = 9.57%)"
+ },
+ "frame": {
+  "entries": 1698,
+  "local_governance": 731,
+  "external_governance": 967,
+  "local_url_host": 714,
+  "external_url_host": 984,
+  "classes": {
+   "eligible_clean": 1463,
+   "fetch_error": 72,
+   "eligible_strict": 119,
+   "fragment_error": 1,
+   "no_declared_dialect": 37,
+   "parse_error": 6
+  }
+ },
+ "headline": {
+  "k": 119,
+  "n": 1582,
+  "pct": 7.52
+ },
+ "headline_cluster_bootstrap": {
+  "clusters": 1098,
+  "reps": 2000,
+  "ci95_pct": [
+   6.09,
+   9.14
+  ]
+ },
+ "categories": {
+  "forward_draft_keyword": {
+   "entries": 14,
+   "pct_of_eligible": 0.88,
+   "sites": 140,
+   "local_entries": 0,
+   "external_entries": 14
+  },
+  "legacy_keyword_mismatch": {
+   "entries": 6,
+   "pct_of_eligible": 0.38,
+   "sites": 13,
+   "local_entries": 1,
+   "external_entries": 5
+  },
+  "ref_sibling_validation_dropped": {
+   "entries": 101,
+   "pct_of_eligible": 6.38,
+   "sites": 1279,
+   "local_entries": 61,
+   "external_entries": 40
+  }
+ },
+ "keyword_sites": {
+  "$ref": 1279,
+  "sibling:type": 916,
+  "sibling:allOf": 406,
+  "sibling:additionalProperties": 248,
+  "sibling:properties": 220,
+  "sibling:anyOf": 42,
+  "const": 42,
+  "dependentRequired": 39,
+  "sibling:oneOf": 33,
+  "if": 20,
+  "then": 20,
+  "sibling:enum": 18,
+  "sibling:required": 15,
+  "prefixItems": 11,
+  "additionalItems": 9,
+  "sibling:maxLength": 7,
+  "propertyNames": 6,
+  "sibling:items": 5,
+  "sibling:pattern": 4,
+  "dependencies": 3,
+  "sibling:minProperties": 3,
+  "sibling:minLength": 2,
+  "unevaluatedProperties": 2,
+  "sibling:exclusiveMinimum": 2,
+  "sibling:maxItems": 1,
+  "sibling:minItems": 1,
+  "sibling:patternProperties": 1,
+  "items (array form)": 1
+ },
+ "diagnostics_entries": {
+  "ref_sibling_annotation_only": 391,
+  "plain_id": 6,
+  "ref_sibling_meta_only": 51,
+  "defs_only": 110,
+  "ref_sibling_unknown_only": 14,
+  "draft06_keyword_in_draft04": 3
+ },
+ "ref_sibling_any": {
+  "all_eligible": {
+   "k": 468,
+   "n": 1582,
+   "pct": 29.58
+  },
+  "local_governance": {
+   "k": 270,
+   "n": 728,
+   "pct": 37.09
+  },
+  "note": "any keyword beside $ref under <=draft-07 (validation/annotation/meta/unknown/IDE hint); comparable in kind to jsontools 133/646 local any-sibling, different frame snapshot"
+ },
+ "by_dialect": {
+  "2019-09": {
+   "k": 0,
+   "n": 23,
+   "pct": 0.0
+  },
+  "2020-12": {
+   "k": 6,
+   "n": 314,
+   "pct": 1.91
+  },
+  "draft-04": {
+   "k": 5,
+   "n": 53,
+   "pct": 9.43
+  },
+  "draft-06": {
+   "k": 1,
+   "n": 13,
+   "pct": 7.69
+  },
+  "draft-07": {
+   "k": 107,
+   "n": 1179,
+   "pct": 9.08
+  }
+ },
+ "dialect_counts": {
+  "2020-12": 314,
+  "draft-07": 1179,
+  "draft-04": 53,
+  "draft-06": 13,
+  "2019-09": 23
+ },
+ "governance_detail": {
+  "ajv_strict_local_by_category": {
+   "forward_draft_keyword": 0,
+   "legacy_keyword_mismatch": 1,
+   "ref_sibling_validation_dropped": 49
+  },
+  "ajv_exempt_local_by_category": {
+   "forward_draft_keyword": 0,
+   "legacy_keyword_mismatch": 0,
+   "ref_sibling_validation_dropped": 12
+  },
+  "ajv_exempt_strict_entries": [
+   {
+    "name": "Bukkit plugin.yml",
+    "filename": "bukkit-plugin.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 2
+    }
+   },
+   {
+    "name": "cloudify",
+    "filename": "cloudify.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 10
+    }
+   },
+   {
+    "name": "Drupal Recipe",
+    "filename": "drupal-recipe.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 11
+    }
+   },
+   {
+    "name": "label-commenter-config.yml",
+    "filename": "label-commenter-config.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 1
+    }
+   },
+   {
+    "name": "JSON Schema Draft 7 (unofficial strict)",
+    "filename": "metaschema-draft-07-unofficial-strict.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 7
+    }
+   },
+   {
+    "name": "Minecraft Data Pack Item Modifier",
+    "filename": "minecraft-item-modifier.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 12
+    }
+   },
+   {
+    "name": "Minecraft Data Pack Loot Table",
+    "filename": "minecraft-loot-table.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 5
+    }
+   },
+   {
+    "name": "Minecraft Data Pack Predicate",
+    "filename": "minecraft-predicate.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 19
+    }
+   },
+   {
+    "name": "Minecraft Data Pack Recipe",
+    "filename": "minecraft-recipe.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 5
+    }
+   },
+   {
+    "name": "WebExtensions",
+    "filename": "webextension.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 5
+    }
+   },
+   {
+    "name": "Google Cloud Workflows",
+    "filename": "workflows.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 1
+    }
+   },
+   {
+    "name": "YouTrack App",
+    "filename": "youtrack-app.json",
+    "categories": {
+     "ref_sibling_validation_dropped": 5
+    }
+   }
+  ],
+  "ajv_exempt_minecraft_family": {
+   "k": 4,
+   "n": 6,
+   "pct": 66.67
+  },
+  "ajv_exempt_excluding_minecraft": {
+   "k": 8,
+   "n": 25,
+   "pct": 32.0
+  }
+ },
+ "sensitivities": {
+  "local": {
+   "k": 62,
+   "n": 728,
+   "pct": 8.52
+  },
+  "external": {
+   "k": 57,
+   "n": 854,
+   "pct": 6.67
+  },
+  "local_url_host_only": {
+   "k": 61,
+   "n": 712,
+   "pct": 8.57
+  },
+  "ajv_not_strict_exempt_local": {
+   "k": 12,
+   "n": 31,
+   "pct": 38.71
+  },
+  "ajv_strict_local": {
+   "k": 50,
+   "n": 697,
+   "pct": 7.17
+  },
+  "including_defs_only": {
+   "k": 216,
+   "n": 1582,
+   "pct": 13.65
+  },
+  "including_ide_hint": {
+   "k": 119,
+   "n": 1582,
+   "pct": 7.52
+  },
+  "including_plain_id_and_draft06_annotation": {
+   "k": 127,
+   "n": 1582,
+   "pct": 8.03
+  },
+  "excluding_unreachable_only_strict": {
+   "k": 119,
+   "n": 1582,
+   "pct": 7.52
+  },
+  "manski_over_frame_pct": [
+   7.01,
+   13.84
+  ],
+  "leave_largest_cluster_out": {
+   "cluster": "local:minecraft",
+   "cluster_n": 19,
+   "k": 114,
+   "n": 1563,
+   "pct": 7.29
+  }
+ },
+ "families": {
+  "eligible_families": 1069,
+  "strict_families": 98,
+  "note": "family = first name token; crude near-duplicate proxy"
+ },
+ "strict_entries": [
+  {
+   "name": "*.jsonld",
+   "url": "https://www.schemastore.org/jsonld.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "*.resjson",
+   "url": "https://www.schemastore.org/resjson.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": ".pre-commit-config.yml",
+   "url": "https://www.schemastore.org/pre-commit-config.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Adobe UXP Manifest",
+   "url": "https://www.schemastore.org/uxp-manifest-5.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 8
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Aerleon Network & Service Definitions",
+   "url": "https://raw.githubusercontent.com/aerleon/aerleon/main/schemas/aerleon-definitions.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Airbyte Declarative Connectors Specification (manifest.yaml)",
+   "url": "https://raw.githubusercontent.com/airbytehq/airbyte-python-cdk/49c5a482de7bdfbaa3a68373a940b90c0690a56f/airbyte_cdk/sources/declarative/generated/declarative_component_schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Ansible Argument Specs",
+   "url": "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/role-arg-spec.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 1,
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "appsettings.json",
+   "url": "https://www.schemastore.org/appsettings.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "AutoAPICase",
+   "url": "https://www.schemastore.org/case_schema.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Azure Pipelines",
+   "url": "https://raw.githubusercontent.com/microsoft/azure-pipelines-vscode/master/service-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 9
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Bleep",
+   "url": "https://raw.githubusercontent.com/oyvindberg/bleep/master/schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Briefcase",
+   "url": "https://raw.githubusercontent.com/microsoft/Briefcase/master/mlbriefcase/briefcase-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Bukkit plugin.yml",
+   "url": "https://www.schemastore.org/bukkit-plugin.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "Calqulus pipeline",
+   "url": "https://raw.githubusercontent.com/qualisys/qualisys-schemas/master/calqulus-pipeline.schema.json",
+   "local_governance": false,
+   "dialect": "2020-12",
+   "categories": {
+    "legacy_keyword_mismatch": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Camel YAML DSL",
+   "url": "https://raw.githubusercontent.com/apache/camel/main/dsl/camel-yaml-dsl/camel-yaml-dsl/src/generated/resources/schema/camelYamlDsl.json",
+   "local_governance": false,
+   "dialect": "draft-04",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Cargo Make",
+   "url": "https://www.schemastore.org/cargo-make.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "CDK Environment Manager, concrete environment configuration",
+   "url": "https://www.schemastore.org/ti8m-cdk-concrete-environment-config.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "CDK Environment Manager, concrete environments definition",
+   "url": "https://www.schemastore.org/ti8m-cdk-concrete-environments.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "CDK Environment Manager, environment definition",
+   "url": "https://www.schemastore.org/ti8m-cdk-environment-definition.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 15
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "CircleCI config.yml",
+   "url": "https://www.schemastore.org/circleciconfig.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "clangd",
+   "url": "https://www.schemastore.org/clangd.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "cloudify",
+   "url": "https://www.schemastore.org/cloudify.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 10
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "Code Climate",
+   "url": "https://www.schemastore.org/codeclimate.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 10
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Codecov configuration files",
+   "url": "https://www.schemastore.org/codecov.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Codux",
+   "url": "https://wixplosives.github.io/codux-config-schema/codux.config.schema.json",
+   "local_governance": false,
+   "dialect": "2020-12",
+   "categories": {
+    "legacy_keyword_mismatch": 8
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "coffeelint.json",
+   "url": "https://www.schemastore.org/coffeelint.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 38
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Containerlab",
+   "url": "https://raw.githubusercontent.com/srl-labs/containerlab/main/schemas/clab.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 1,
+    "ref_sibling_validation_dropped": 8
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "CycloneDX",
+   "url": "https://raw.githubusercontent.com/CycloneDX/specification/refs/heads/master/schema/bom-1.6.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Data Contract Specification",
+   "url": "https://raw.githubusercontent.com/datacontract/datacontract-specification/main/datacontract.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "debugsettings.json",
+   "url": "https://www.schemastore.org/debugsettings.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Detekt Config (detekt.yml)",
+   "url": "https://www.schemastore.org/detekt-1.22.0.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 266
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "devcontainer-feature.json",
+   "url": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainerFeature.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Discord Webhook",
+   "url": "https://raw.githubusercontent.com/AxoCode/json-schema/master/discord/webhook.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 9
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Drupal Libraries",
+   "url": "https://www.schemastore.org/drupal-libraries.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Drupal Recipe",
+   "url": "https://www.schemastore.org/drupal-recipe.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 11
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "eksctl",
+   "url": "https://raw.githubusercontent.com/weaveworks/eksctl/main/pkg/apis/eksctl.io/v1alpha5/assets/schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Endurica",
+   "url": "https://enduricastorage.blob.core.windows.net/public/endurica-cl-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Enonic XP Site descriptor",
+   "url": "https://www.schemastore.org/enonic-xp-site-8.0.0.json",
+   "local_governance": true,
+   "dialect": "2020-12",
+   "categories": {
+    "legacy_keyword_mismatch": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Espanso match.yml",
+   "url": "https://raw.githubusercontent.com/espanso/espanso/refs/heads/dev/schemas/match.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "evcc.yaml",
+   "url": "https://raw.githubusercontent.com/andig/evcc/master/schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "EveryVoice TTS Toolkit Aligner Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-aligner-0.3.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "EveryVoice TTS Toolkit E2E Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-text-to-wav-0.3.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 3
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "EveryVoice TTS Toolkit Feature Prediction Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-text-to-spec-0.3.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "EveryVoice TTS Toolkit Vocoder Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-spec-to-wav-0.3.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "flagd flag configuration",
+   "url": "https://flagd.dev/schema/v0/flags.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "function.json",
+   "url": "https://www.schemastore.org/function.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "gematik health care insurance list",
+   "url": "https://www.schemastore.org/gematik-test-insurances.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "gematik health care patient list",
+   "url": "https://www.schemastore.org/gematik-test-patients.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "gematik health care provider institution list",
+   "url": "https://www.schemastore.org/gematik-test-hcpis.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "gematik health care provider list",
+   "url": "https://www.schemastore.org/gematik-test-hcps.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "gematik tiger test environment configuration",
+   "url": "https://www.schemastore.org/gematik-tiger.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "GitHub Actions typing",
+   "url": "https://raw.githubusercontent.com/typesafegithub/github-actions-typing/refs/heads/schema-latest/github-actions-typing.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "GitHub Workflow",
+   "url": "https://www.schemastore.org/github-workflow.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 23
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Golangci-lint Configuration",
+   "url": "https://golangci-lint.run/jsonschema/golangci.jsonschema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Google Cloud Workflows",
+   "url": "https://www.schemastore.org/workflows.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "GraphQL Code Generator",
+   "url": "https://www.graphql-code-generator.com/config.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 82
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Hugo",
+   "url": "https://www.schemastore.org/hugo.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "IBM zCodeFormatSettings",
+   "url": "https://raw.githubusercontent.com/IBM/zopeneditor-about/main/zcodeformat/zcodeformat-schema-0.0.1.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 11
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "ide.host.json",
+   "url": "https://www.schemastore.org/ide.host.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "intlayer",
+   "url": "https://www.schemastore.org/intlayer.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "ioBroker JSON UI",
+   "url": "https://raw.githubusercontent.com/ioBroker/json-config/main/schemas/jsonConfig.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "JSON Schema Draft 7 (unofficial strict)",
+   "url": "https://www.schemastore.org/metaschema-draft-07-unofficial-strict.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 7
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "JSONPatch",
+   "url": "https://www.schemastore.org/json-patch.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Karakum configuration file",
+   "url": "https://raw.githubusercontent.com/karakum-team/karakum/master/karakum-schema/karakum-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Knip",
+   "url": "https://unpkg.com/knip@6/schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Kometa (nightly) config file",
+   "url": "https://raw.githubusercontent.com/kometa-team/kometa/nightly/json-schema/config-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 19
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Kometa config file",
+   "url": "https://raw.githubusercontent.com/kometa-team/kometa/master/json-schema/config-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 19
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "KSY",
+   "url": "https://raw.githubusercontent.com/kaitai-io/ksy_schema/master/ksy_schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "label-commenter-config.yml",
+   "url": "https://www.schemastore.org/label-commenter-config.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "launchsettings.json",
+   "url": "https://www.schemastore.org/launchsettings.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Liferay client-extension.yaml",
+   "url": "https://raw.githubusercontent.com/liferay/liferay-portal/master/modules/sdk/gradle-plugins-workspace/src/main/resources/schemas/client-extension.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 23
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Loki",
+   "url": "https://www.schemastore.org/loki.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "MegaLinter descriptor",
+   "url": "https://raw.githubusercontent.com/oxsecurity/megalinter/main/megalinter/descriptors/schemas/megalinter-descriptor.jsonschema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 3
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Minecraft Custom Main Menu Mod",
+   "url": "https://www.schemastore.org/minecraft-custom-main-menu-mod.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Minecraft Data Pack Item Modifier",
+   "url": "https://www.schemastore.org/minecraft-item-modifier.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 12
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "Minecraft Data Pack Loot Table",
+   "url": "https://www.schemastore.org/minecraft-loot-table.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "Minecraft Data Pack Predicate",
+   "url": "https://www.schemastore.org/minecraft-predicate.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 19
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "Minecraft Data Pack Recipe",
+   "url": "https://www.schemastore.org/minecraft-recipe.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "monospace.yml",
+   "url": "https://raw.githubusercontent.com/software-t-rex/monospace/main/apps/monospace/schemas/monospace.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Monoweave Configuration",
+   "url": "https://raw.githubusercontent.com/monoweave/monoweave/main/packages/types/schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "MS2Rescore Configuration",
+   "url": "https://raw.githubusercontent.com/compomics/ms2rescore/main/ms2rescore/package_data/config_schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 6
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "noodl config",
+   "url": "https://noodl.s3.us-west-1.amazonaws.com/noodl.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 6
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "nswag.json",
+   "url": "https://www.schemastore.org/nswag.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Outblocks project configuration",
+   "url": "https://raw.githubusercontent.com/outblocks/outblocks-cli/master/schema/schema-project.json",
+   "local_governance": false,
+   "dialect": "draft-04",
+   "categories": {
+    "forward_draft_keyword": 8
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "pnpm Workspace (pnpm-workspace.yaml)",
+   "url": "https://www.schemastore.org/pnpm-workspace.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "prettierrc.json",
+   "url": "https://www.schemastore.org/prettierrc.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "pytest",
+   "url": "https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/partial-pytest.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 4
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Red-DiscordBot Cog",
+   "url": "https://raw.githubusercontent.com/Cog-Creators/Red-DiscordBot/V3/develop/schema/red_cog.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 3
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Renovate",
+   "url": "https://docs.renovatebot.com/renovate-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 135
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Renovate global configuration",
+   "url": "https://docs.renovatebot.com/renovate-global-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 137
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Renovate inherited configuration",
+   "url": "https://docs.renovatebot.com/renovate-inherited-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 136
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "SauceCTL Configuration",
+   "url": "https://raw.githubusercontent.com/saucelabs/saucectl/main/api/saucectl.schema.json",
+   "local_governance": false,
+   "dialect": "2020-12",
+   "categories": {
+    "legacy_keyword_mismatch": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "schema.org - Action",
+   "url": "https://www.schemastore.org/schema-org-action.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "schema.org - ContactPoint",
+   "url": "https://www.schemastore.org/schema-org-contact-point.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "schema.org - Place",
+   "url": "https://www.schemastore.org/schema-org-place.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "schema.org - Thing",
+   "url": "https://www.schemastore.org/schema-org-thing.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Shopware 6 Configuration",
+   "url": "https://raw.githubusercontent.com/shopware/platform/trunk/config-schema.json",
+   "local_governance": false,
+   "dialect": "draft-06",
+   "categories": {
+    "forward_draft_keyword": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "skyuxconfig.json",
+   "url": "https://raw.githubusercontent.com/blackbaud/skyux-config/4.x.x/skyuxconfig-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Stale",
+   "url": "https://www.schemastore.org/stale.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Starlake Data Pipeline",
+   "url": "https://www.schemastore.org/starlake.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 12
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Statamic Blueprint",
+   "url": "https://raw.githubusercontent.com/Konafets/statamic-blueprint-validation/main/statamic.blueprint.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "forward_draft_keyword": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Stylelint (.stylelintrc)",
+   "url": "https://www.schemastore.org/stylelintrc.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "SWADL",
+   "url": "https://raw.githubusercontent.com/SymphonyPlatformSolutions/symphony-wdk/master/workflow-language/src/main/resources/swadl-schema-1.0.json",
+   "local_governance": false,
+   "dialect": "draft-04",
+   "categories": {
+    "ref_sibling_validation_dropped": 7
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Thunderbird Extension",
+   "url": "https://www.schemastore.org/thunderbird-extension.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "tm_devices configuration file",
+   "url": "https://raw.githubusercontent.com/tektronix/tm_devices/main/src/tm_devices/tm_devices_config_schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 2
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "tox",
+   "url": "https://raw.githubusercontent.com/tox-dev/tox/main/src/tox/tox.schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "trunk.yaml",
+   "url": "https://static.trunk.io/pub/trunk-yaml-schema.json",
+   "local_governance": false,
+   "dialect": "2020-12",
+   "categories": {
+    "legacy_keyword_mismatch": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "tsconfig.json",
+   "url": "https://www.schemastore.org/tsconfig.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "tsup",
+   "url": "https://cdn.jsdelivr.net/npm/tsup/schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 3
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Tugboat QA config.yml",
+   "url": "https://raw.githubusercontent.com/TugboatQA/docs/refs/heads/main/static/config-schema.json",
+   "local_governance": false,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 3
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "UTAM Page Object",
+   "url": "https://www.schemastore.org/utam-page-object.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Vercel",
+   "url": "https://openapi.vercel.sh/vercel.json",
+   "local_governance": false,
+   "dialect": "draft-04",
+   "categories": {
+    "forward_draft_keyword": 78
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "vhwdebugger-binding.yaml",
+   "url": "https://www.schemastore.org/vhwdebugger-binding-schema.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "vtcfg",
+   "url": "https://www.schemastore.org/vtcfg-v19.0.0.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Web types",
+   "url": "https://www.schemastore.org/web-types.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "WebExtensions",
+   "url": "https://www.schemastore.org/webextension.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": true
+  },
+  {
+   "name": "Yandex Workflow Language",
+   "url": "https://raw.githubusercontent.com/yandex-cloud/json-schema-store/master/serverless/workflows/yawl.json",
+   "local_governance": false,
+   "dialect": "draft-04",
+   "categories": {
+    "ref_sibling_validation_dropped": 140
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "Yazi yazi.toml",
+   "url": "https://yazi-rs.github.io/schemas/yazi.json",
+   "local_governance": false,
+   "dialect": "2020-12",
+   "categories": {
+    "legacy_keyword_mismatch": 1
+   },
+   "ajv_not_strict": false
+  },
+  {
+   "name": "YouTrack App",
+   "url": "https://www.schemastore.org/youtrack-app.json",
+   "local_governance": true,
+   "dialect": "draft-07",
+   "categories": {
+    "ref_sibling_validation_dropped": 5
+   },
+   "ajv_not_strict": true
+  }
+ ],
+ "audit": {
+  "n": 80,
+  "agreed": 80,
+  "disagreement_upper95_pct": 3.68,
+  "r2_recheck": "all 80 rechecked under R2 definitions; 78 same class, 2 reclassified by definition corrections (Datahub plain-id strict->clean, Shopware if/then clean->strict), notes updated; agreement is with the R2 classifier",
+  "r3_recheck": "all 80 audit entries rechecked against the R3 classifier output (data/classified.jsonl.gz): every entry's class is unchanged from R2, so agreement remains 80/80; the R3 definition fixes (if/then/else/additionalItems validation siblings, unevaluatedItems 2019-09, contentSchema annotation) move no census entry"
+ }
+}

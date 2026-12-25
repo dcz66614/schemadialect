@@ -1,0 +1,739 @@
+{
+ "seed": 9903,
+ "strata": {
+  "strict": 40,
+  "clean": 20,
+  "annotation_only": 10,
+  "other": 10
+ },
+ "annotator": "single annotator, LLM-assisted; witness node read in raw schema per case (results/audit_evidence.txt)",
+ "summary": {
+  "n": 80,
+  "agreed": 80,
+  "disagreement_upper95_pct": 3.68,
+  "r2_recheck": "all 80 rechecked under R2 definitions; 78 same class, 2 reclassified by definition corrections (Datahub plain-id strict->clean, Shopware if/then clean->strict), notes updated; agreement is with the R2 classifier",
+  "r3_recheck": "all 80 audit entries rechecked against the R3 classifier output (data/classified.jsonl.gz): every entry's class is unchanged from R2, so agreement remains 80/80; the R3 definition fixes (if/then/else/additionalItems validation siblings, unevaluatedItems 2019-09, contentSchema annotation) move no census entry"
+ },
+ "entries": [
+  {
+   "index": 429,
+   "name": "Data Contract Specification",
+   "url": "https://raw.githubusercontent.com/datacontract/datacontract-specification/main/datacontract.schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Data Contract: servers.additionalProperties pairs $ref BaseServer with allOf if/then BigQuery/Postgres branches; draft-07 drops the allOf dispatch."
+  },
+  {
+   "index": 436,
+   "name": "debugsettings.json",
+   "url": "https://www.schemastore.org/debugsettings.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "debugsettings profile definition: $ref content beside type/required/anyOf; the name requirement and executablePath branch are inert under draft-07."
+  },
+  {
+   "index": 932,
+   "name": ".pre-commit-config.yml",
+   "url": "https://www.schemastore.org/pre-commit-config.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "pre-commit local_repo hooks items: $ref hook_definition beside properties/required id,name,entry,language; required list dropped."
+  },
+  {
+   "index": 1527,
+   "name": "gematik tiger test environment configuration",
+   "url": "https://www.schemastore.org/gematik-tiger.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "gematik tiger servers: $ref nullable map beside type object and additionalProperties CfgServer; both siblings ignored in draft-07."
+  },
+  {
+   "index": 245,
+   "name": "Bleep",
+   "url": "https://raw.githubusercontent.com/oyvindberg/bleep/master/schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Bleep jvm property: type object written next to $ref Jvm; redundant-looking but formally dropped; $defs also present."
+  },
+  {
+   "index": 729,
+   "name": "Liferay client-extension.yaml",
+   "url": "https://raw.githubusercontent.com/liferay/liferay-portal/master/modules/sdk/gradle-plugins-workspace/src/main/resources/schemas/client-extension.schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Liferay patternProperties oneOf branch: $ref batch beside properties pinning type const batch; the const discriminator is dropped, 23 such sites."
+  },
+  {
+   "index": 659,
+   "name": "intlayer",
+   "url": "https://www.schemastore.org/intlayer.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "intlayer content: $ref contentValue with type object and description; only the description is annotation, type is dropped."
+  },
+  {
+   "index": 1011,
+   "name": "*.resjson",
+   "url": "https://www.schemastore.org/resjson.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "resjson root: $ref resource beside type object at document root; root type assertion inert."
+  },
+  {
+   "index": 1526,
+   "name": "gematik health care insurance list",
+   "url": "https://www.schemastore.org/gematik-test-insurances.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "gematik insurance TU property: $ref Fachdienste with type object; one of 2 sites in this schema."
+  },
+  {
+   "index": 1240,
+   "name": "WebExtensions",
+   "url": "https://www.schemastore.org/webextension.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "WebExtensions gecko settings: $ref beside type/properties defining extension id pattern; properties dropped, 53 annotation-only sites elsewhere correctly excluded."
+  },
+  {
+   "index": 1349,
+   "name": "noodl config",
+   "url": "https://noodl.s3.us-west-1.amazonaws.com/noodl.schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "noodl root: $ref RootConfig beside type and patternProperties; root pattern constraints dropped, 6 sites."
+  },
+  {
+   "index": 1165,
+   "name": "tox",
+   "url": "https://raw.githubusercontent.com/tox-dev/tox/main/src/tox/tox.schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "tox env_pkg_base: $ref env_run_base beside type/additionalProperties (x-taplo is annotation); packaging base constraints dropped."
+  },
+  {
+   "index": 1551,
+   "name": "CDK Environment Manager, environment definition",
+   "url": "https://www.schemastore.org/ti8m-cdk-environment-definition.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "CDK environment deployment label: $ref labels with type object, repeated across 15 label properties."
+  },
+  {
+   "index": 1383,
+   "name": "Datahub Ingestion Recipe",
+   "url": "https://datahubproject.io/schemas/datahub_ingestion_schema.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Datahub root declares 2020-12 but uses plain id for its schemastore URI; R2 recheck: plain id is an inert identifier, diagnostic only, so the entry is clean (R1 counted it strict)."
+  },
+  {
+   "index": 1445,
+   "name": "Adobe UXP Manifest",
+   "url": "https://www.schemastore.org/uxp-manifest-5.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Adobe UXP icons items allOf branch: $ref iconDefinition with type object; 8 sites."
+  },
+  {
+   "index": 171,
+   "name": "Loki",
+   "url": "https://www.schemastore.org/loki.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Loki ruler remote_write client: deprecated client property pairs $ref with type object; 89 annotation-only description siblings elsewhere not counted."
+  },
+  {
+   "index": 603,
+   "name": "Golangci-lint Configuration",
+   "url": "https://golangci-lint.run/jsonschema/golangci.jsonschema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "golangci-lint relative-path-mode: type string and default wd beside $ref enum definition; type dropped, default annotation."
+  },
+  {
+   "index": 363,
+   "name": "Codux",
+   "url": "https://wixplosives.github.io/codux-config-schema/codux.config.schema.json",
+   "class": "eligible_strict",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Codux templatesConfig declares 2020-12 but uses additionalItems (removed in 2020-12) at 8 array sites."
+  },
+  {
+   "index": 803,
+   "name": "MS2Rescore Configuration",
+   "url": "https://raw.githubusercontent.com/compomics/ms2rescore/main/ms2rescore/package_data/config_schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "MS2Rescore basic feature generator: $ref beside type/additionalProperties true; 6 sites."
+  },
+  {
+   "index": 1431,
+   "name": "JSON Schema Draft 7 (unofficial strict)",
+   "url": "https://www.schemastore.org/metaschema-draft-07-unofficial-strict.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Unofficial strict draft-07 meta-schema itself: not-property pairs $ref with minProperties; even the strictness schema drops a constraint."
+  },
+  {
+   "index": 1433,
+   "name": "Endurica",
+   "url": "https://enduricastorage.blob.core.windows.net/public/endurica-cl-schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Endurica material c0: type number and exclusiveMinimum 0 beside $ref length units; numeric bound dropped."
+  },
+  {
+   "index": 511,
+   "name": "EveryVoice TTS Toolkit Feature Prediction Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-text-to-spec-0.3.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "EveryVoice feature-prediction betas: prefixItems tuple under draft-07; beta pair positional types inert, min/maxItems still apply."
+  },
+  {
+   "index": 512,
+   "name": "EveryVoice TTS Toolkit E2E Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-text-to-wav-0.3.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "EveryVoice E2E betas: same prefixItems pattern in AdamOptimizer, 3 forward sites in this entry."
+  },
+  {
+   "index": 384,
+   "name": "Google Cloud Workflows",
+   "url": "https://www.schemastore.org/workflows.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Google Cloud Workflows branches: $ref stepArray beside type/minItems 2/maxItems 10; parallel branch arity dropped."
+  },
+  {
+   "index": 1051,
+   "name": "schema.org - Action",
+   "url": "https://www.schemastore.org/schema-org-action.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "schema.org Action root: $ref Thing beside properties/required/type; the Action-specific property set is dropped at root."
+  },
+  {
+   "index": 762,
+   "name": "MegaLinter descriptor",
+   "url": "https://raw.githubusercontent.com/oxsecurity/megalinter/main/megalinter/descriptors/schemas/megalinter-descriptor.jsonschema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "MegaLinter linter_command_info: $ref command_info beside properties/required/type adding run_after_linters etc.; additions dropped."
+  },
+  {
+   "index": 1592,
+   "name": "Espanso match.yml",
+   "url": "https://raw.githubusercontent.com/espanso/espanso/refs/heads/dev/schemas/match.schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Espanso matches items: type object beside $ref match definition; 2 sites."
+  },
+  {
+   "index": 1460,
+   "name": "KSY",
+   "url": "https://raw.githubusercontent.com/kaitai-io/ksy_schema/master/ksy_schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "KSY meta: $ref MetaSpec beside required [id]; the id requirement is exactly what draft-07 drops."
+  },
+  {
+   "index": 367,
+   "name": "Codecov configuration files",
+   "url": "https://www.schemastore.org/codecov.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Codecov patch status anyOf branch: $ref default beside type object; single site deep in anyOf nesting, pointer verified."
+  },
+  {
+   "index": 781,
+   "name": "Minecraft Data Pack Predicate",
+   "url": "https://www.schemastore.org/minecraft-predicate.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Minecraft predicate scores additionalProperties: $ref integerRange beside anyOf integer/object/boolean; alternation dropped, 19 sites."
+  },
+  {
+   "index": 1054,
+   "name": "schema.org - Thing",
+   "url": "https://www.schemastore.org/schema-org-thing.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "schema.org Thing root: $ref jsonld.json beside properties/type; root property definitions dropped."
+  },
+  {
+   "index": 1542,
+   "name": "vtcfg",
+   "url": "https://www.schemastore.org/vtcfg-v19.0.0.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "vtcfg root: $ref vtcfg definition beside type object and title; type inert."
+  },
+  {
+   "index": 1321,
+   "name": "Starlake Data Pipeline",
+   "url": "https://www.schemastore.org/starlake.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Starlake PrimitiveTypeV1: $ref ConvertibleToString beside oneOf const string/long/...; the oneOf value set dropped, 12 sites under R2 inert-subtree rules, 277 annotation sites excluded."
+  },
+  {
+   "index": 1181,
+   "name": "tsconfig.json",
+   "url": "https://www.schemastore.org/tsconfig.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "tsconfig ts-node compilerOptions: $ref beside anyOf object-or-null; null alternative dropped. allowTrailingCommas is not beside a $ref in this frame, so no IDE-hint site."
+  },
+  {
+   "index": 1553,
+   "name": "CDK Environment Manager, concrete environment configuration",
+   "url": "https://www.schemastore.org/ti8m-cdk-concrete-environment-config.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "CDK concrete resource-quota: cross-file $ref resourceSpec beside type object."
+  },
+  {
+   "index": 78,
+   "name": "appsettings.json",
+   "url": "https://www.schemastore.org/appsettings.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "appsettings Serilog MinimumLevel oneOf branch: $ref log level beside type string; 2 sites."
+  },
+  {
+   "index": 1552,
+   "name": "CDK Environment Manager, concrete environments definition",
+   "url": "https://www.schemastore.org/ti8m-cdk-concrete-environments.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "CDK concrete environments all property: cross-file $ref beside type object."
+  },
+  {
+   "index": 802,
+   "name": "Monoweave Configuration",
+   "url": "https://raw.githubusercontent.com/monoweave/monoweave/main/packages/types/schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Monoweave plugins items anyOf branch: prefixItems [string] under draft-07; first-element type inert, min/maxItems remain."
+  },
+  {
+   "index": 506,
+   "name": "evcc.yaml",
+   "url": "https://raw.githubusercontent.com/andig/evcc/master/schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "evcc vehicles items: $ref namedObject beside properties title/icon/capacity/...; vehicle fields dropped."
+  },
+  {
+   "index": 507,
+   "name": "EveryVoice TTS Toolkit Aligner Configuration",
+   "url": "https://raw.githubusercontent.com/EveryVoiceTTS/everyvoice/main/everyvoice/.schema/everyvoice-aligner-0.3.json",
+   "class": "eligible_strict",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "EveryVoice aligner betas: prefixItems under draft-07 again, independent entry from feature-prediction/E2E variants."
+  },
+  {
+   "index": 752,
+   "name": "MARD (Music AI Rights Declaration)",
+   "url": "https://musicairegister.org/mard/0.3/schema.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "MARD declares 2020-12 with $defs and oneOf root; no legacy keyword found."
+  },
+  {
+   "index": 1671,
+   "name": "Haijun Box Plugin",
+   "url": "https://www.schemastore.org/haijun-box.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Haijun Box Plugin draft-07 local schema, plain properties/required; nothing dropped."
+  },
+  {
+   "index": 1172,
+   "name": "Traefik v2 File Provider",
+   "url": "https://www.schemastore.org/traefik-v2-file-provider.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Traefik v2 draft-07 definitions-based schema; no validation sibling beside any $ref."
+  },
+  {
+   "index": 1675,
+   "name": "Haijun Changesets",
+   "url": "https://www.schemastore.org/haijun-changesets.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Haijun Changesets draft-07; clean despite same author family as Box Plugin case."
+  },
+  {
+   "index": 424,
+   "name": "Dagger module (dagger-module.toml)",
+   "url": "https://docs.dagger.io/reference/dagger-module.schema.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Dagger module 2020-12 root is $ref-only with $defs; siblings are $id/$schema meta keywords, correctly clean."
+  },
+  {
+   "index": 633,
+   "name": "hassette.toml",
+   "url": "https://raw.githubusercontent.com/NodeJSmith/hassette/main/hassette.schema.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "hassette.toml 2020-12 $defs schema; no dependencies/additionalItems legacy forms."
+  },
+  {
+   "index": 601,
+   "name": "Ansible Navigator Configuration",
+   "url": "https://raw.githubusercontent.com/ansible/ansible-navigator/main/src/ansible_navigator/data/ansible-navigator.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Ansible Navigator draft-07 (no trailing # in $schema, normalized); clean."
+  },
+  {
+   "index": 198,
+   "name": "beef-entity-codegen",
+   "url": "https://raw.githubusercontent.com/Avanade/Beef/master/tools/Beef.CodeGen.Core/Schema/entity.beef.json",
+   "class": "eligible_clean",
+   "dialect": "draft-04",
+   "agree": true,
+   "manual_note": "beef-entity-codegen draft-04 allOf/definitions; no draft-06 keyword, clean."
+  },
+  {
+   "index": 8,
+   "name": "AI Page Manifest",
+   "url": "https://aigeoradar.com/schemas/aipm/1.2/page-manifest.schema.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "AI Page Manifest 2020-12; clean."
+  },
+  {
+   "index": 1498,
+   "name": "Tab list for a LinUtil",
+   "url": "https://www.schemastore.org/linutil-tabs.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "LinUtil tab list draft-07 local; clean."
+  },
+  {
+   "index": 499,
+   "name": "Enonic XP Task descriptor",
+   "url": "https://www.schemastore.org/enonic-xp-task-8.0.0.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Enonic XP Task 2020-12 local; contrast Enonic site descriptor, strict for dependencies under 2020-12."
+  },
+  {
+   "index": 898,
+   "name": "OSS Review Toolkit package configuration",
+   "url": "https://raw.githubusercontent.com/oss-review-toolkit/ort/main/integrations/schemas/package-configuration-schema.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "OSS Review Toolkit draft-07 with not/properties; no dropped sibling."
+  },
+  {
+   "index": 655,
+   "name": "Infinispan Server Configuration",
+   "url": "https://infinispan.org/schemas/infinispan-server.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Infinispan Server 2020-12; clean."
+  },
+  {
+   "index": 388,
+   "name": "AWS SAM CLI Samconfig",
+   "url": "https://raw.githubusercontent.com/aws/aws-sam-cli/master/schema/samcli.json",
+   "class": "eligible_clean",
+   "dialect": "draft-04",
+   "agree": true,
+   "manual_note": "AWS SAM draft-04 uses $defs (diagnostic only) but no strict category; correctly clean under headline."
+  },
+  {
+   "index": 1218,
+   "name": "uv",
+   "url": "https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/uv.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "uv draft-07 large schema with not/definitions; no validation $ref sibling found."
+  },
+  {
+   "index": 978,
+   "name": "config.yaml",
+   "url": "https://www.schemastore.org/projektor.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "config.yaml draft-07 local generic name; clean."
+  },
+  {
+   "index": 282,
+   "name": "Clawject config",
+   "url": "https://raw.githubusercontent.com/clawject/clawject/main/packages/core/src/config/schema.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Clawject draft-07 root additionalItems is legal in draft-07; correctly not legacy-flagged."
+  },
+  {
+   "index": 654,
+   "name": "Infinispan Configuration",
+   "url": "https://infinispan.org/schemas/infinispan-config.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Infinispan Configuration 2020-12; clean, pair with Server variant above."
+  },
+  {
+   "index": 502,
+   "name": "Esquio",
+   "url": "https://www.schemastore.org/esquio.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Esquio draft-07 local; clean."
+  },
+  {
+   "index": 1055,
+   "name": "Scarb",
+   "url": "https://www.schemastore.org/scarb.json",
+   "class": "eligible_clean",
+   "dialect": "2020-12",
+   "agree": true,
+   "manual_note": "Scarb 2020-12 local $defs schema; clean."
+  },
+  {
+   "index": 534,
+   "name": "Foundry VTT - World Manifest",
+   "url": "https://www.schemastore.org/foundryvtt-world-manifest.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Foundry VTT World: $ref siblings are description/examples only at system property; annotation, clean."
+  },
+  {
+   "index": 1356,
+   "name": "Shopware 6 Configuration",
+   "url": "https://raw.githubusercontent.com/shopware/platform/trunk/config-schema.json",
+   "class": "eligible_strict",
+   "dialect": "draft-06",
+   "agree": true,
+   "manual_note": "Shopware draft-06 root $ref with $schema/definitions meta siblings (clean), but definitions/increment_config uses if/then, draft-07 vocabulary inert under draft-06; R2 recheck reclassifies it strict (R1 missed if/then)."
+  },
+  {
+   "index": 1390,
+   "name": "Monika Configuration",
+   "url": "https://www.schemastore.org/monika-config-schema.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "Monika url property $ref with description/examples; 8 annotation sites, none validation."
+  },
+  {
+   "index": 205,
+   "name": "bitrise-step",
+   "url": "https://www.schemastore.org/bitrise-step.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "bitrise-step root $ref with $id/$schema/definitions meta siblings; 9 annotation-only sites elsewhere, clean."
+  },
+  {
+   "index": 1190,
+   "name": "ttheme marketplace",
+   "url": "https://www.schemastore.org/ttheme-marketplace.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "ttheme description property $ref with description sibling; clean."
+  },
+  {
+   "index": 1029,
+   "name": "rumdl",
+   "url": "https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/rumdl.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "rumdl $ref siblings default/description across 16 sites; defaults are annotation in JSON Schema, clean."
+  },
+  {
+   "index": 6,
+   "name": "WaveDrom",
+   "url": "https://wavedrom.com/schema/wavedrom.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "WaveDrom reg name $ref with description; clean."
+  },
+  {
+   "index": 505,
+   "name": "electron-builder configuration file",
+   "url": "https://www.schemastore.org/electron-builder.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "electron-builder provider $ref with description; 8 annotation sites."
+  },
+  {
+   "index": 717,
+   "name": "kustomization.yaml",
+   "url": "https://www.schemastore.org/kustomization.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "kustomization root $ref with $id/$schema/definitions meta siblings; 8 annotation-only sites elsewhere, clean."
+  },
+  {
+   "index": 798,
+   "name": "modelparams.dev Model",
+   "url": "https://www.schemastore.org/modelparams.json",
+   "class": "eligible_clean",
+   "dialect": "draft-07",
+   "agree": true,
+   "manual_note": "modelparams root $ref with title/description annotation siblings; clean."
+  },
+  {
+   "index": 414,
+   "name": "Crowdsec collection config",
+   "url": "https://raw.githubusercontent.com/crowdsecurity/crowdsec-yaml-schemas/main/collection_schema.yaml",
+   "class": "parse_error",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "Crowdsec collection schema URL serves YAML (.yaml), JSON parse fails at char 0; parse_error correct."
+  },
+  {
+   "index": 386,
+   "name": "AWS CloudFormation",
+   "url": "https://raw.githubusercontent.com/aws/serverless-application-model/main/schema_source/cloudformation.schema.json",
+   "class": "no_declared_dialect",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "AWS CloudFormation schema has no $schema at all; no_declared_dialect correct, not guessed."
+  },
+  {
+   "index": 305,
+   "name": "DataYoga Job",
+   "url": "https://raw.githubusercontent.com/datayoga-io/datayoga/main/schemas/job.schema.json",
+   "class": "no_declared_dialect",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "DataYoga Job schema lacks $schema; excluded from denominator correctly."
+  },
+  {
+   "index": 764,
+   "name": "Metadata for a Bazel module",
+   "url": "https://raw.githubusercontent.com/bazelbuild/bazel-central-registry/main/metadata.schema.json",
+   "class": "no_declared_dialect",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "Bazel module metadata lacks $schema despite $id; excluded correctly."
+  },
+  {
+   "index": 415,
+   "name": "Crowdsec parser config",
+   "url": "https://raw.githubusercontent.com/crowdsecurity/crowdsec-yaml-schemas/main/parser_schema.yaml",
+   "class": "parse_error",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "Crowdsec parser schema is YAML like collection case; parse_error correct."
+  },
+  {
+   "index": 1485,
+   "name": "CRS WAF test platform overrides file",
+   "url": "https://raw.githubusercontent.com/coreruleset/ftw-tests-schema/master/spec/v2.2.0/waf-platform-overrides-schema-v2.2.0.json",
+   "class": "fetch_error",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "CRS WAF overrides URL returned HTTP 503 after retries; fetch_error correct."
+  },
+  {
+   "index": 99,
+   "name": "Argo Events",
+   "url": "https://raw.githubusercontent.com/argoproj/argo-events/master/api/jsonschema/schema.json",
+   "class": "no_declared_dialect",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "Argo Events declares http://json-schema.org/schema# (no draft); non-standard, excluded correctly."
+  },
+  {
+   "index": 583,
+   "name": "gitlab-ci",
+   "url": "https://gitlab.com/gitlab-org/gitlab-foss/-/raw/master/app/assets/javascripts/editor/schema/ci.json",
+   "class": "fetch_error",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "gitlab-ci schema download IncompleteRead (28KB of ~130KB); fetch_error correct, not parsed partially."
+  },
+  {
+   "index": 318,
+   "name": "Deck config",
+   "url": "https://raw.githubusercontent.com/k1LoW/deck/refs/heads/main/schema.yml",
+   "class": "fetch_error",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "Deck schema.yml URL returned HTTP 503; fetch_error correct."
+  },
+  {
+   "index": 304,
+   "name": "DataYoga Connections",
+   "url": "https://raw.githubusercontent.com/datayoga-io/datayoga/main/schemas/connections.schema.json",
+   "class": "no_declared_dialect",
+   "dialect": null,
+   "agree": true,
+   "manual_note": "DataYoga Connections lacks $schema; excluded, pair with Job case."
+  }
+ ]
+}
